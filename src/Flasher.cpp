@@ -34,6 +34,7 @@
 #include <stdint.h>
 
 #include "Flasher.h"
+#include <iostream>
 
 using namespace std;
 
@@ -79,8 +80,9 @@ Flasher::erase(uint32_t foffset)
 }
 
 void
-Flasher::write(const char* filename, uint32_t foffset)
+Flasher::write(const char* filename, uint32_t foffset, const bool eraseSoftwarePages)
 {
+    _flash->eraseAuto(!eraseSoftwarePages);
     FILE* infile;
     uint32_t pageSize = _flash->pageSize();
     uint32_t pageNum = 0;
@@ -139,6 +141,7 @@ Flasher::write(const char* filename, uint32_t foffset)
             {
                 _observer.onProgress(pageNum, numPages);
 
+                if (eraseSoftwarePages) _flash->erasePage(pageOffset + pageNum);
                 _flash->loadBuffer(buffer, fbytes);
                 _flash->writePage(pageOffset + pageNum);
 

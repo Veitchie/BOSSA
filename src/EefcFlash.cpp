@@ -132,6 +132,28 @@ EefcFlash::eraseAll(uint32_t offset)
 }
 
 void
+EefcFlash::erasePage(uint32_t page)
+{
+    if (page >= _pages)
+        throw FlashPageError();
+    
+    if (page % 16)
+        return;
+
+    if (_planes == 1 || page < _pages / 2)
+    {
+        waitFSR();
+        writeFCR0(EEFC_FCMD_EPA, page | 0x2);
+    }
+    else
+    {
+        waitFSR();
+        writeFCR1(EEFC_FCMD_EPA, (page % (_pages / 2)) | 0x2);
+    }
+    waitFSR(1);
+}
+
+void
 EefcFlash::eraseAuto(bool enable)
 {
     _eraseAuto = enable;

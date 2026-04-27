@@ -127,6 +127,7 @@ public:
     virtual uint32_t lockRegions() { return _lockRegions; }
 
     virtual void eraseAll(uint32_t offset) = 0;
+    virtual void erasePage(uint32_t page) {};
     virtual void eraseAuto(bool enable) = 0;
 
     virtual std::vector<bool> getLockRegions() = 0;

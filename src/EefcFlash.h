@@ -51,6 +51,7 @@ public:
     virtual ~EefcFlash();
 
     void eraseAll(uint32_t offset);
+    void erasePage(uint32_t page);
     void eraseAuto(bool enable);
 
     std::vector<bool> getLockRegions();

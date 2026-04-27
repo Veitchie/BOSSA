@@ -68,6 +68,7 @@ public:
     bool arduinoErase;
     bool help;
     bool version;
+    bool erasePages;
 
     int readArg;
     int offsetArg;
@@ -160,6 +161,12 @@ BossaObserver::onProgress(int num, int div)
 static BossaConfig config;
 static Option opts[] =
 {
+    {
+      'P', "erasepages", &config.erasePages,
+      { ArgNone },
+      "erase program area (blocks of 16 pages)\n"
+      "cannot be used with -e erase"
+    },
     {
       'e', "erase", &config.erase,
       { ArgNone },
@@ -326,6 +333,13 @@ main(int argc, char* argv[])
         }
         argc--;
     }
+
+    if (config.erase && config.erasePages)
+    {
+        fprintf(stderr, "%s: Erase Pages option is exclusive of Erase\n", argv[0]);
+        return help(argv[0]);
+    }
+
     if (args != argc)
     {
         fprintf(stderr, "%s: extra arguments found\n", argv[0]);
@@ -434,7 +448,7 @@ main(int argc, char* argv[])
         if (config.write)
         {
             timer_start();
-            flasher.write(argv[args], config.offsetArg);
+            flasher.write(argv[args], config.offsetArg, config.erasePages);
             printf("\nDone in %5.3f seconds\n", timer_stop());
         }
 
