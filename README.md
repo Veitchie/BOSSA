@@ -1,3 +1,7 @@
+## Fork Changes
+This fork has been modified to add the `-P -erasepages` argument to force per-Page erasure when writing to flash on EEFC instead of using the automatic Page erase feature.
+This is a workaround where select MCUs cannot use the automatic Page erase on Flash addresses over 16k.
+
 BOSSA 1.9.1
 -----------
 
